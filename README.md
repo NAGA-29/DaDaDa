@@ -47,7 +47,7 @@ Streamable HTTP の MCP サーバーを `/api/mcp` で提供します。認証�
 https://<公開ドメイン>/api/mcp
 ```
 
-ツール一覧、接続設定、利用上の注意は [docs/mcp.md](docs/mcp.md) を参照してください。
+ツール一覧、接続設定、利用上の注意は [docs/mcp.md](docs/mcp.md) を参照してください。Agent 向けの入口一覧は公開サイトの `/llms.txt`（`public/llms.txt`）にもまとめています。
 
 ## ドキュメント
 

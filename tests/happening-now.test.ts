@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  ACTIVE_INCIDENT_STALE_HOURS,
   HAPPENING_NOW_SECURITY_WINDOW_HOURS,
   isHappeningNow,
+  isStaleActiveIncident,
   type Incident,
 } from '../src/worker/domain/incident'
 
@@ -46,6 +48,33 @@ describe('isHappeningNow: service (unresolved only)', () => {
     expect(
       isHappeningNow(service({ status: 'investigating', publishedAt: hoursAgo(24 * 30) }), now),
     ).toBe(true)
+  })
+
+  it('keeps long-running incidents while collection is fresh', () => {
+    expect(
+      isHappeningNow(
+        {
+          ...service({ status: 'investigating', publishedAt: hoursAgo(24 * 30) }),
+          collectedAt: hoursAgo(1),
+        },
+        now,
+      ),
+    ).toBe(true)
+  })
+
+  it('excludes unresolved incidents that have not been collected again for a week', () => {
+    expect(ACTIVE_INCIDENT_STALE_HOURS).toBe(24 * 7)
+    expect(
+      isHappeningNow(
+        {
+          ...service({ status: 'investigating', publishedAt: hoursAgo(24 * 30) }),
+          collectedAt: hoursAgo(ACTIVE_INCIDENT_STALE_HOURS + 1),
+        },
+        now,
+      ),
+    ).toBe(false)
+    expect(isStaleActiveIncident({ collectedAt: hoursAgo(24 * 30) }, now)).toBe(true)
+    expect(isStaleActiveIncident({ collectedAt: hoursAgo(1) }, now)).toBe(false)
   })
 })
 

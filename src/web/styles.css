@@ -500,6 +500,17 @@ code {
   text-align: center;
 }
 
+.footer-links {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.footer-links a {
+  color: var(--muted);
+}
+
 @media (max-width: 520px) {
   .incident {
     grid-template-columns: 28px 1fr;

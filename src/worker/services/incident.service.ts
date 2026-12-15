@@ -1,5 +1,9 @@
 import type { IncidentView, ProviderDetailResponse, SummaryResponse } from '../../shared/api'
-import { HAPPENING_NOW_SECURITY_WINDOW_HOURS, type Incident } from '../domain/incident'
+import {
+  HAPPENING_NOW_SECURITY_WINDOW_HOURS,
+  isHappeningNow,
+  type Incident,
+} from '../domain/incident'
 import { freshStatus } from '../domain/provider-status'
 import { IncidentRepository } from '../repositories/incident.repository'
 import { ProviderRepository } from '../repositories/provider.repository'
@@ -56,7 +60,8 @@ export async function getSummary(db: D1Database, now = new Date()): Promise<Summ
 
   const isKev = (i: Incident) => i.source === KEV_SOURCE
   const happeningNow = [
-    ...activeService.items,
+    // 未解決でも長期間再収集されていない障害は stale として発生中から外す
+    ...activeService.items.filter(i => isHappeningNow(i, now)),
     ...recentSecurity.items.filter(i => !isKev(i)),
   ].sort((a, b) => (b.startedAt ?? b.publishedAt).localeCompare(a.startedAt ?? a.publishedAt))
 
@@ -101,7 +106,7 @@ export async function getProviderDetail(
   return {
     provider,
     currentStatus: currentStatus ? freshStatus(currentStatus, now) : null,
-    activeIncidents: active.items.map(toView),
+    activeIncidents: active.items.filter(i => isHappeningNow(i, now)).map(toView),
     recentIncidents: recent.items.map(toView),
     securityAdvisories: deduplicateSecurity(security.items.map(toView)),
     officialNotices: notices.items.map(toView),
