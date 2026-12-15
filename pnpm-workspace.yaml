@@ -33,5 +33,12 @@ enablePrePostScripts: false
 
 # miniflare pins undici 7.29.1 (GHSA-xjj6-f33q-929c など 8 件)。修正版を使う miniflare が
 # 7日ルールを満たし、wrangler / @cloudflare/vite-plugin の両方が追従したら削除する。
+# cross-spawn: agents > @modelcontextprotocol/client 経由の 7.0.6 に
+# GHSA-ghv9-86vm-4v8m (critical) / GHSA-m6qr-m48x-3xhh / GHSA-w3gc-668g-rf8f。
+# 上流が修正版に追従したら削除する。
+# ws: wrangler > miniflare 経由の旧版に GHSA-37g9-w4hg-h9qr (high)。
+# 上流が修正版に追従したら削除する。
 overrides:
   undici: 7.30.1
+  cross-spawn: 7.1.2
+  ws: 8.23.0
