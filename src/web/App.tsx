@@ -46,7 +46,17 @@ export function App() {
       ) : (
         <NotFound />
       )}
-      <footer className="footer">{t('footer')}</footer>
+      <footer className="footer">
+        <p>{t('footer')}</p>
+        <nav className="footer-links" aria-label="API and agent access">
+          <a href="/api/summary">API</a>
+          <a href="/api/mcp">MCP</a>
+          <a href="/llms.txt">llms.txt</a>
+          <a href="https://github.com/NAGA-29/DaDaDa" target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </nav>
+      </footer>
     </div>
   )
 }
