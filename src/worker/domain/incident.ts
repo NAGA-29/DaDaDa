@@ -41,10 +41,7 @@ export const HAPPENING_NOW_SECURITY_WINDOW_HOURS = 72
  */
 export const ACTIVE_INCIDENT_STALE_HOURS = 24 * 7
 
-export function isStaleActiveIncident(
-  incident: Pick<Incident, 'collectedAt'>,
-  now: Date,
-): boolean {
+export function isStaleActiveIncident(incident: Pick<Incident, 'collectedAt'>, now: Date): boolean {
   const collectedAt = Date.parse(incident.collectedAt)
   if (Number.isNaN(collectedAt)) return false
   return collectedAt < now.getTime() - ACTIVE_INCIDENT_STALE_HOURS * 60 * 60 * 1000
