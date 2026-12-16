@@ -275,11 +275,11 @@ describe('collector runner + D1', () => {
   })
 
   it('returns provider detail', async () => {
-    const detail = await getProviderDetail(env.DB, 'cloudflare')
+    const detail = await getProviderDetail(env.DB, 'cloudflare', now)
     expect(detail?.activeIncidents.map(i => i.title)).toEqual(['Workers API elevated errors'])
     expect(detail?.recentIncidents.map(i => i.title)).toEqual(['R2 latency'])
 
-    const php = await getProviderDetail(env.DB, 'php')
+    const php = await getProviderDetail(env.DB, 'php', now)
     expect(php?.currentStatus).toBeNull()
     expect(php?.securityAdvisories.map(i => i.source).sort()).toEqual([
       'github-advisory-composer',

@@ -29,7 +29,8 @@
 ## Freshness
 
 - Status sources are collected every 5 minutes; security feeds every 30 minutes.
-- Service status older than 30 minutes is reported as unknown.
+- Service status older than 30 minutes is reported as unknown,
+  except `unverified`, which is kept as `unverified`.
 - Unresolved service incidents that have not been collected again for
   7 days are treated as stale and are not shown as happening now.
   They remain available through the incidents API for history.
